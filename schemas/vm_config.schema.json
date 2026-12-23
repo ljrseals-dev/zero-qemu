@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zero-qemu.local/schemas/vm_config.schema.json",
+  "title": "Zero-QEMU VM Configuration",
+  "type": "object",
+  "required": ["name", "memory_size"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable machine name"
+    },
+    "memory_size": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Guest RAM size in bytes"
+    },
+    "max_steps": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "0 = unlimited; otherwise hard step budget"
+    },
+    "enable_audit": {
+      "type": "boolean",
+      "default": true
+    },
+    "audit_path": {
+      "type": "string",
+      "description": "Optional local path for JSONL audit log"
+    }
+  },
+  "additionalProperties": false
+}

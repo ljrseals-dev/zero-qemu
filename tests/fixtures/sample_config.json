@@ -1,0 +1,6 @@
+{
+  "name": "demo-vm",
+  "memory_size": 65536,
+  "max_steps": 20,
+  "enable_audit": true
+}
